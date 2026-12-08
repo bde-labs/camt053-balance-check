@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t .
+python3 -B -c '
+import pathlib
+from camt053_balance_check import check_text
+root = pathlib.Path(".")
+for path in sorted(root.joinpath("samples").glob("*.xml")):
+    text = path.read_text(encoding="utf-8")
+    expected = path.with_suffix(".out").read_text(encoding="utf-8")
+    code, out = check_text(text)
+    if out != expected or code not in (0, 1):
+        raise SystemExit(path.name)
+'
+if find . -name __pycache__ -print -quit | grep -q .; then
+  echo "pycache" >&2
+  exit 1
+fi
+if find . -type l -print -quit | grep -q .; then
+  echo "symlink" >&2
+  exit 1
+fi

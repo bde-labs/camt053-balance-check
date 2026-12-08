@@ -1,0 +1,19 @@
+[project]
+name = "camt053-balance-check"
+version = "0.1.0"
+description = "Check one saved camt.053 file: booked entries, continuity, and batch totals."
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["camt.053", "iso20022", "bank-statement", "balance", "reconciliation", "xml"]
+
+[project.scripts]
+camt053-balance-check = "camt053_balance_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/camt053-balance-check"
+Repository = "https://github.com/bde-labs/camt053-balance-check"
+Issues = "https://github.com/bde-labs/camt053-balance-check/issues"
+
+[tool.setuptools]
+packages = ["camt053_balance_check"]
